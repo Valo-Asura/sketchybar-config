@@ -1,5 +1,4 @@
 local colors = require("colors")
-local settings = require("settings")
 
 local spaces = {}
 local visible_space_count = 3
@@ -37,29 +36,9 @@ for i = 1, visible_space_count do
 
   spaces[i] = space
 
-  space:subscribe("mouse.clicked", function(env)
+  space:subscribe("mouse.clicked", function()
+    -- Use the same direct Space command as Option+number, even for empty Spaces.
     sbar.exec("/opt/homebrew/bin/yabai -m space --focus " .. i)
-    for j = 1, #spaces do
-      local is_active = (j == i)
-      spaces[j]:set({
-        icon = {
-          color = is_active and colors.ref.dark_charcoal or colors.ref.inactive_space,
-          font = {
-            family = "SF Pro",
-            style = is_active and "Bold" or "Medium",
-            size = 12.0
-          },
-          width = 34,
-          align = "center",
-        },
-        background = {
-          drawing = true,
-          color = is_active and colors.ref.cyan_active or 0x00000000,
-          corner_radius = 8,
-          height = 26,
-        },
-      })
-    end
   end)
 end
 
@@ -79,59 +58,49 @@ local spaces_divider = sbar.add("item", "spaces.divider", {
   padding_right = 0,
 })
 
-local function update_spaces()
-  sbar.exec("/opt/homebrew/bin/yabai -m query --spaces 2>/dev/null", function(output)
-    if not output then return end
-    local focused_idx = 1
-    if type(output) == "table" then
-      for _, sp in ipairs(output) do
-        if sp["has-focus"] == true or sp.focused == 1 or sp.focused == true then
-          focused_idx = tonumber(sp.index)
-          break
-        end
-      end
-    elseif type(output) == "string" then
-      for idx in output:gmatch('"index":(%d+)[^}]-"has%-focus":true') do
-        focused_idx = tonumber(idx)
-        break
-      end
-      if not focused_idx then
-        for idx in output:gmatch('"index":(%d+)[^}]-"focused":1') do
-          focused_idx = tonumber(idx)
-          break
-        end
-      end
-    end
+local active_index
 
-    for i = 1, #spaces do
-      local is_active = (i == focused_idx)
-      spaces[i]:set({
-        icon = {
-          color = is_active and colors.ref.dark_charcoal or colors.ref.inactive_space,
-          font = {
-            family = "SF Pro",
-            style = is_active and "Bold" or "Medium",
-            size = 12.0
-          },
-          width = 34,
-          align = "center",
-        },
-        background = {
-          drawing = true,
-          color = is_active and colors.ref.cyan_active or 0x00000000,
-          corner_radius = 8,
-          height = 26,
-        },
-      })
+local function set_space_active(index, is_active)
+  local space = spaces[index]
+  if not space then return end
+
+  space:set({
+    icon = {
+      color = is_active and colors.ref.dark_charcoal or colors.ref.inactive_space,
+      font = {
+        family = "SF Pro",
+        style = is_active and "Bold" or "Medium",
+        size = 12.0,
+      },
+    },
+    background = {
+      drawing = true,
+      color = is_active and colors.ref.cyan_active or 0x00000000,
+    },
+  })
+end
+
+local function update_spaces()
+  sbar.exec("/opt/homebrew/bin/yabai -m query --spaces --space 2>/dev/null", function(output)
+    local focused_index
+    if type(output) == "table" then
+      focused_index = tonumber(output.index)
+    elseif type(output) == "string" then
+      focused_index = tonumber(output:match('"index"%s*:%s*(%d+)'))
     end
+    if not focused_index or focused_index == active_index then return end
+
+    set_space_active(active_index, false)
+    set_space_active(focused_index, true)
+    active_index = focused_index
   end)
 end
 
 local watcher = sbar.add("item", "space_watcher", {
   drawing = false,
-  update_freq = 1,
+  update_freq = 10,
   updates = true,
 })
-watcher:subscribe({ "space_change", "windows_on_spaces", "space_windows_change", "system_woke", "routine", "forced" }, update_spaces)
+watcher:subscribe({ "space_change", "display_change", "system_woke", "routine", "forced" }, update_spaces)
 
 update_spaces()

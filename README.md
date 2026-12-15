@@ -21,10 +21,14 @@ A sleek, frosted-glass vertical floating status bar for macOS powered by [Sketch
   - 12px breathing room padding at the top and bottom pill caps.
 - **Tiling Window Manager Synergy (`yabai` + `skhd` + `borders`)**:
   - Gaps and padding tuned for zero window overlap (`left_padding 62`, `window_gap 8`).
-- **Interactive Workspace Switcher (1–5)**:
+- **Auto-hiding floating rail**:
+  - Hides after 8 seconds without rail hovering or a Space change; keyboard and mouse activity elsewhere does not reset the timer.
+  - Reveals when the pointer enters the rail edge or when the active Space changes. The bar stays above app windows, remains stationary during Space transitions, and can appear in fullscreen Spaces without covering app menus.
+  - Yabai reduces left padding while the rail is hidden so tiled windows reclaim its width.
+- **Interactive Workspace Switcher (1–3 by default)**:
   - Inactive spaces: muted gray numerals (`0x77ffffff`).
   - Active space: centered rounded cyan rectangle (`34x26px`, `corner_radius = 8`, `#5de4f0`) with bold charcoal text (`#0b1215`).
-  - Click any number or switch spaces via yabai / skhd to dynamically update focus.
+  - Click a number or press Option+number to switch directly with Yabai; Shift+Option+number attempts to move the focused window and follow it.
 - **Vertically Stacked Typography Clock**:
   - Centered typographic hierarchy:
     - **Hour**: Bold 18pt bright white (`#f5f5f5`)
@@ -79,6 +83,8 @@ A sleek, frosted-glass vertical floating status bar for macOS powered by [Sketch
    skhd --start-service
    brew services start borders
    ```
+
+The focused-window move shortcut depends on macOS permitting Yabai's per-window Space move. On macOS 27.3 with SIP enabled, WindowManager may reject that operation even though Yabai exits successfully; the helper verifies the destination and reports that failure instead of restarting Yabai.
 
 ---
 
