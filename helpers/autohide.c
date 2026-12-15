@@ -33,7 +33,7 @@ static bool overRail(CGPoint point) {
 }
 
 static void reveal(void) {
-    if (hidden) sketchybar("--bar hidden=off --trigger rail_visibility HIDDEN=off");
+    if (hidden) sketchybar("--bar hidden=off");
     hidden = false;
     hideAt = CFAbsoluteTimeGetCurrent() + timeout;
 }
@@ -47,7 +47,7 @@ static void checkRail(CFRunLoopTimerRef source, void *context) {
     }
     if (!hovering && !hidden && CFAbsoluteTimeGetCurrent() >= hideAt) {
         hidden = true;
-        sketchybar("--bar hidden=on --trigger rail_visibility HIDDEN=on");
+        sketchybar("--bar hidden=on");
     }
 }
 

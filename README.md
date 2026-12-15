@@ -20,11 +20,11 @@ A sleek, frosted-glass vertical floating status bar for macOS powered by [Sketch
   - Dark translucent glass background (`0xc81c1a19`) with `blur_radius = 30`, `corner_radius = 12`, and a subtle 1px border (`0x28ffffff`).
   - 12px breathing room padding at the top and bottom pill caps.
 - **Tiling Window Manager Synergy (`yabai` + `skhd` + `borders`)**:
-  - Gaps and padding tuned for zero window overlap (`left_padding 62`, `window_gap 8`).
+  - 8-point screen padding and window gaps; app windows extend underneath the floating rail.
 - **Auto-hiding floating rail**:
   - Hides after 8 seconds without rail hovering or a Space change; keyboard and mouse activity elsewhere does not reset the timer.
   - Reveals when the pointer enters the rail edge or when the active Space changes. The bar stays above app windows, remains stationary during Space transitions, and can appear in fullscreen Spaces without covering app menus.
-  - Yabai reduces left padding while the rail is hidden so tiled windows reclaim its width.
+  - Yabai keeps the same 8-point left edge whether the rail is visible or hidden, so the rail never reserves extra width.
 - **Interactive Workspace Switcher (1–3 by default)**:
   - Inactive spaces: muted gray numerals (`0x77ffffff`).
   - Active space: centered rounded cyan rectangle (`34x26px`, `corner_radius = 8`, `#5de4f0`) with bold charcoal text (`#0b1215`).
