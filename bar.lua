@@ -1,6 +1,6 @@
 local colors = require("colors")
 local width, margin, inset = 46, 8, 160
-local auto_hide_seconds = 8
+local auto_hide_seconds = 5
 
 sbar.bar({
   position = "left",

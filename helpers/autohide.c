@@ -42,7 +42,7 @@ static void checkRail(CFRunLoopTimerRef source, void *context) {
     bool inside = overRail(pointerPosition());
     if (inside != hovering) {
         hovering = inside;
-        // Reveal on entry and start a fresh 8-second countdown on exit.
+        // Reveal on entry and start a fresh 5-second countdown on exit.
         reveal();
     }
     if (!hovering && !hidden && CFAbsoluteTimeGetCurrent() >= hideAt) {

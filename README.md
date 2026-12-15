@@ -22,7 +22,7 @@ A sleek, frosted-glass vertical floating status bar for macOS powered by [Sketch
 - **Tiling Window Manager Synergy (`yabai` + `skhd` + `borders`)**:
   - 8-point screen padding and window gaps; app windows extend underneath the floating rail.
 - **Auto-hiding floating rail**:
-  - Hides after 8 seconds without rail hovering or a Space change; keyboard and mouse activity elsewhere does not reset the timer.
+  - Hides after 5 seconds without rail hovering or a Space change; keyboard and mouse activity elsewhere does not reset the timer.
   - Reveals when the pointer enters the rail edge or when the active Space changes. The bar stays above app windows, remains stationary during Space transitions, and can appear in fullscreen Spaces without covering app menus.
   - Yabai keeps the same 8-point left edge whether the rail is visible or hidden, so the rail never reserves extra width.
 - **Interactive Workspace Switcher (1–3 by default)**:
