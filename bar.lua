@@ -1,6 +1,5 @@
 local colors = require("colors")
 local width, margin, inset = 46, 8, 160
-local auto_hide_seconds = 5
 
 sbar.bar({
   position = "left",
@@ -24,15 +23,3 @@ sbar.bar({
   shadow = "off",
   font_smoothing = "on",
 })
-
-local config_dir = os.getenv("CONFIG_DIR") or (os.getenv("HOME") .. "/.config/sketchybar")
-local start, load_error = package.loadlib(config_dir .. "/helpers/bin/autohide.so", "start_autohide")
-
-if start then
-  -- Only rail hover and Space changes reset this timer; general input does not.
-  local reveal = start(auto_hide_seconds, margin + width, inset, margin)
-  local watcher = sbar.add("item", "autohide_watcher", { drawing = false, updates = true })
-  watcher:subscribe("space_change", reveal)
-else
-  io.stderr:write("SketchyBar auto-hide unavailable: ", load_error, "\n")
-end

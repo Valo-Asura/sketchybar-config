@@ -20,15 +20,11 @@ A sleek, frosted-glass vertical floating status bar for macOS powered by [Sketch
   - Dark translucent glass background (`0xc81c1a19`) with `blur_radius = 30`, `corner_radius = 12`, and a subtle 1px border (`0x28ffffff`).
   - 12px breathing room padding at the top and bottom pill caps.
 - **Tiling Window Manager Synergy (`yabai` + `skhd` + `borders`)**:
-  - 8-point screen padding and window gaps; app windows extend underneath the floating rail.
-- **Auto-hiding floating rail**:
-  - Hides after 5 seconds without rail hovering or a Space change; keyboard and mouse activity elsewhere does not reset the timer.
-  - Reveals when the pointer enters the rail edge or when the active Space changes. The bar stays above app windows, remains stationary during Space transitions, and can appear in fullscreen Spaces without covering app menus.
-  - Yabai keeps the same 8-point left edge whether the rail is visible or hidden, so the rail never reserves extra width.
+  - SketchyBar stays visible across Spaces. Set `yabai -m config left_padding 62` in your yabairc for the 46-point bar and an 8-point gap on each side.
 - **Interactive Workspace Switcher (1–3 by default)**:
   - Inactive spaces: muted gray numerals (`0x77ffffff`).
   - Active space: centered rounded cyan rectangle (`34x26px`, `corner_radius = 8`, `#5de4f0`) with bold charcoal text (`#0b1215`).
-  - Click a number or press Option+number to switch directly with Yabai; Shift+Option+number attempts to move the focused window and follow it.
+  - Configure Option+number in Mission Control for each desktop. Clicking a number sends the same shortcut. Shift+Option+number attempts to move the focused window and follow it.
 - **Vertically Stacked Typography Clock**:
   - Centered typographic hierarchy:
     - **Hour**: Bold 18pt bright white (`#f5f5f5`)
@@ -84,7 +80,7 @@ A sleek, frosted-glass vertical floating status bar for macOS powered by [Sketch
    brew services start borders
    ```
 
-The focused-window move shortcut depends on macOS permitting Yabai's per-window Space move. On macOS 27.3 with SIP enabled, WindowManager may reject that operation even though Yabai exits successfully; the helper verifies the destination and reports that failure instead of restarting Yabai.
+The focused-window move shortcut depends on macOS permitting Yabai's per-window Space move. On macOS 27.3 with SIP enabled, WindowManager may reject that operation even though Yabai exits successfully; the helper verifies the destination and checks for overlapping tiles on failure.
 
 ---
 

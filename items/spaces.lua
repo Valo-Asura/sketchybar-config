@@ -37,8 +37,8 @@ for i = 1, visible_space_count do
   spaces[i] = space
 
   space:subscribe("mouse.clicked", function()
-    -- Use the same direct Space command as Option+number, even for empty Spaces.
-    sbar.exec("/opt/homebrew/bin/yabai -m space --focus " .. i)
+    -- Use the native Mission Control shortcut, including for empty desktops.
+    sbar.exec("/opt/homebrew/bin/skhd -k 'alt - " .. i .. "'")
   end)
 end
 
