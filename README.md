@@ -20,7 +20,7 @@ A sleek, frosted-glass vertical floating status bar for macOS powered by [Sketch
   - Dark translucent glass background (`0xc81c1a19`) with `blur_radius = 30`, `corner_radius = 12`, and a subtle 1px border (`0x28ffffff`).
   - 12px breathing room padding at the top and bottom pill caps.
 - **Mosaico integration**:
-  - SketchyBar stays visible across Spaces. The [local Mosaico build](https://github.com/Valo-Asura/macos-dotfiles) adds 54 points to its 1-point left padding to reserve space for the rail.
+  - SketchyBar stays visible across Spaces. The [local Mosaico build](https://github.com/Valo-Asura/macos-dotfiles) adds 54 points to its 3-point left padding to reserve space for the rail.
 - **Interactive Workspace Switcher (1–3 by default)**:
   - Inactive spaces: muted gray numerals (`0x77ffffff`).
   - Active space: centered rounded cyan rectangle (`34x26px`, `corner_radius = 8`, `#5de4f0`) with bold charcoal text (`#0b1215`).

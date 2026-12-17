@@ -16,9 +16,9 @@ This document locks the approved vertical left status bar design. Do not modify 
 ## 2. Window Manager Configuration (`~/Library/Application Support/Mosaico/settings.json` & `~/.config/skhd/skhdrc`)
 - **Tiling Window Manager**: Mosaico (local BSP build) + skhd (hotkey daemon) + JankyBorders
 - **Screen Padding**:
-  - `top_padding 1`, `bottom_padding 1`, `right_padding 1`
-  - `left_padding 55`: Accommodates the 8px screen margin + 46px bar width + 1pt gap before tiled windows.
-- **Window Gaps**: `gap 1`
+  - `top_padding 3`, `bottom_padding 3`, `right_padding 3`
+  - `left_padding 57`: Accommodates the 8px screen margin + 46px bar width + 3pt gap before tiled windows.
+- **Window Gaps**: `gap 3`
 - **Active Window Border**: JankyBorders with `active_color=0xff5de4f0` (matching cyan pill), `width=7.0`, `style=round`.
 
 ## 3. Top Section — Workspaces (`~/.config/sketchybar/items/spaces.lua`)
