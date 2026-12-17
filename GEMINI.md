@@ -13,13 +13,13 @@ This document locks the approved vertical left status bar design. Do not modify 
   - Border: `border_width = 1`, `border_color = 0x28ffffff` (subtle 1px border)
 - **Window Level**: `topmost = "window"`, `shadow = "off"`, `font_smoothing = "on"`
 
-## 2. Window Manager Configuration (`~/.config/yabai/yabairc` & `~/.config/skhd/skhdrc`)
-- **Tiling Window Manager**: Yabai (bsp layout) + skhd (hotkey daemon) + JankyBorders
+## 2. Window Manager Configuration (`~/Library/Application Support/Mosaico/settings.json` & `~/.config/skhd/skhdrc`)
+- **Tiling Window Manager**: Mosaico (local BSP build) + skhd (hotkey daemon) + JankyBorders
 - **Screen Padding**:
-  - `top_padding 8`, `bottom_padding 8`, `right_padding 8`
-  - `left_padding 62`: Accommodates the 8px screen margin + 46px bar width + 8px gap before tiled windows.
-- **Window Gaps**: `window_gap 8`
-- **Active Window Border**: JankyBorders with `active_color=0xff5de4f0` (matching cyan pill), `width=2.0`, `style=round`.
+  - `top_padding 1`, `bottom_padding 1`, `right_padding 1`
+  - `left_padding 55`: Accommodates the 8px screen margin + 46px bar width + 1pt gap before tiled windows.
+- **Window Gaps**: `gap 1`
+- **Active Window Border**: JankyBorders with `active_color=0xff5de4f0` (matching cyan pill), `width=7.0`, `style=round`.
 
 ## 3. Top Section — Workspaces (`~/.config/sketchybar/items/spaces.lua`)
 - Spaces 1 through 3, position `left` (spaces 4 and 5 are not shown in SketchyBar):

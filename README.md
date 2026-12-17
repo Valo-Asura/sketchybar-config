@@ -1,6 +1,6 @@
 # SketchyBar Minimalist Vertical Dock
 
-A sleek, frosted-glass vertical floating status bar for macOS powered by [SketchyBar](https://github.com/FelixKratz/SketchyBar) and integrated seamlessly with the [yabai](https://github.com/koekeishiya/yabai) tiling window manager.
+A sleek, frosted-glass vertical floating status bar for macOS powered by [SketchyBar](https://github.com/FelixKratz/SketchyBar) and integrated seamlessly with the [Mosaico](https://github.com/Mauto82/Mosaico) tiling window manager.
 
 <p align="center">
   <img src="demo.png" alt="SketchyBar Minimalist Vertical Dock" width="90" />
@@ -8,7 +8,7 @@ A sleek, frosted-glass vertical floating status bar for macOS powered by [Sketch
 
 ### Full Desktop Overview
 <p align="center">
-  <img src="desktop.png" alt="Desktop Setup with yabai" width="800" />
+  <img src="desktop.png" alt="Desktop setup" width="800" />
 </p>
 
 ---
@@ -19,12 +19,12 @@ A sleek, frosted-glass vertical floating status bar for macOS powered by [Sketch
   - Anchored on the left edge of the screen (`height = 46` width, `y_offset = 160`, `margin = 8`).
   - Dark translucent glass background (`0xc81c1a19`) with `blur_radius = 30`, `corner_radius = 12`, and a subtle 1px border (`0x28ffffff`).
   - 12px breathing room padding at the top and bottom pill caps.
-- **Tiling Window Manager Synergy (`yabai` + `skhd` + `borders`)**:
-  - SketchyBar stays visible across Spaces. Set `yabai -m config left_padding 62` in your yabairc for the 46-point bar and an 8-point gap on each side.
+- **Mosaico integration**:
+  - SketchyBar stays visible across Spaces. The [local Mosaico build](https://github.com/Valo-Asura/macos-dotfiles) adds 54 points to its 1-point left padding to reserve space for the rail.
 - **Interactive Workspace Switcher (1–3 by default)**:
   - Inactive spaces: muted gray numerals (`0x77ffffff`).
   - Active space: centered rounded cyan rectangle (`34x26px`, `corner_radius = 8`, `#5de4f0`) with bold charcoal text (`#0b1215`).
-  - Configure Option+number in Mission Control for each desktop. Clicking a number sends the same shortcut. Shift+Option+number attempts to move the focused window and follow it.
+  - Configure Option+number in Mission Control for each desktop. Clicking a number sends the same shortcut. Shift+Option+number moves just the focused window and follows it.
 - **Vertically Stacked Typography Clock**:
   - Centered typographic hierarchy:
     - **Hour**: Bold 18pt bright white (`#f5f5f5`)
@@ -45,7 +45,7 @@ A sleek, frosted-glass vertical floating status bar for macOS powered by [Sketch
 
 - macOS 13+ (Apple Silicon supported)
 - [SketchyBar](https://github.com/FelixKratz/SketchyBar)
-- [yabai](https://github.com/koekeishiya/yabai) & [skhd](https://github.com/koekeishiya/skhd)
+- [Mosaico](https://github.com/Mauto82/Mosaico) & [skhd](https://github.com/koekeishiya/skhd)
 - [JankyBorders](https://github.com/FelixKratz/JankyBorders)
 - Fonts:
   - **SF Pro** (Apple system font / SF Pro Display)
@@ -59,7 +59,7 @@ A sleek, frosted-glass vertical floating status bar for macOS powered by [Sketch
    ```bash
    brew tap koekeishiya/formulae
    brew tap felixkratz/formulae
-   brew install sketchybar yabai skhd borders
+   brew install sketchybar skhd borders
    ```
 
 2. **Clone Configuration**:
@@ -75,12 +75,12 @@ A sleek, frosted-glass vertical floating status bar for macOS powered by [Sketch
 4. **Start Services**:
    ```bash
    sketchybar --reload
-   yabai --start-service
+   open -a Mosaico
    skhd --start-service
    brew services start borders
    ```
 
-The focused-window move shortcut depends on macOS permitting Yabai's per-window Space move. On macOS 27.3 with SIP enabled, WindowManager may reject that operation even though Yabai exits successfully; the helper verifies the destination and checks for overlapping tiles on failure.
+This setup uses a local build of Mosaico 0.4.1 that supports `--space-index` and Option-number Mission Control shortcuts. The stock release uses Control-number and lacks this indicator command. skhd runs InstantSpaceSwitcher (ISSCli) for Command 1–3. The local move-focused helper uses the focused window ID and native Option-number shortcuts for Option-Shift 1–3.
 
 ---
 

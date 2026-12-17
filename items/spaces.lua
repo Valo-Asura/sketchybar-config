@@ -81,13 +81,9 @@ local function set_space_active(index, is_active)
 end
 
 local function update_spaces()
-  sbar.exec("/opt/homebrew/bin/yabai -m query --spaces --space 2>/dev/null", function(output)
-    local focused_index
-    if type(output) == "table" then
-      focused_index = tonumber(output.index)
-    elseif type(output) == "string" then
-      focused_index = tonumber(output:match('"index"%s*:%s*(%d+)'))
-    end
+  -- Read the native desktop ordinal from the local Mosaico build.
+  sbar.exec("/Applications/Mosaico.app/Contents/MacOS/Mosaico --space-index", function(output)
+    local focused_index = tonumber(output)
     if not focused_index or focused_index == active_index then return end
 
     set_space_active(active_index, false)
